@@ -1,0 +1,199 @@
+.container {
+    display: flex;
+
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.videoContainer {
+    flex: 2;
+    margin-right: 20px;
+
+    .title {
+        max-width: 100%;
+        border-radius: 10px;
+        background-color: transparent;
+        border: 1px solid #ccc;
+        padding-left: 15px;
+        margin-top: 18px;
+        word-wrap: break-word;
+        overflow: hidden;
+
+        .note{
+            font-size: 24px;
+            font-weight: 600;
+            margin: 5px 10px 5px 0px;
+        }
+    }
+    .uploadedImage {
+        max-width: 100%;
+        object-fit: contain;
+        margin-top: 5px;
+    }
+}
+
+.video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notesHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #007bff;
+    margin-bottom: 20px;
+}
+
+.notesContainer {
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+.notesTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.notesList {
+    list-style-type: none;
+    padding: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.noteItem {
+    background-color: #f1f3f5;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &:hover {
+        background-color: #e9ecef;
+        transform: translateY(-2px);
+    }
+}
+
+.activeNote {
+    background-color: #e7f5ff;
+    border-left: 4px solid #339af0;
+}
+
+.noteTimestamp {
+    font-weight: bold;
+    margin-right: 10px;
+    color: #495057;
+    background-color: #dee2e6;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    white-space: nowrap; // Không cho phép xuống dòng
+}
+
+.noteText {
+    color: #495057;
+    font-size: 1rem;
+    overflow: hidden; // Ẩn phần nội dung vượt quá
+    white-space: nowrap; // Không cho phép xuống dòng
+    text-overflow: ellipsis; // Hiển thị dấu ba chấm
+    line-clamp: 1;
+    flex: 1; // Để tiêu đề chiếm không gian còn lại
+}
+
+/* Custom scrollbar for Webkit browsers */
+.notesList::-webkit-scrollbar {
+    width: 5px;
+}
+
+.notesList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.notesList::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.notesList::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.noteActions {
+    display: flex;
+    gap: 8px;
+}
+
+.noteWrapper {
+    margin-bottom: 8px;
+}
+
+.editNoteForm {
+    background-color: #f9f9f9;
+    padding: 16px;
+    border-radius: 0 0 4px 4px;
+    margin-top: -11px;
+    border: 1px solid #e8e8e8;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+}
+
+:global {
+    .ant-form-item {
+        margin-bottom: 16px;
+    }
+
+    .ant-input-number {
+        width: 100%;
+    }
+}
+
+.roundedVideo {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.content {
+    height: calc(90vh - 30px);
+    overflow: auto;
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: #f1f1f1;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #888;
+        border-radius: 3px;
+    }
+}
+
+.noteContent {
+    display: grid;
+    grid-template-columns: 0.1fr 1.25fr 1fr;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    .dragIcon {
+        flex-shrink: 1;
+    }
+}
